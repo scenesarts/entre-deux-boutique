@@ -119,7 +119,7 @@
 // (voir « credentialless »), donc c'est cette page qui garde le code d'accès et le panier pour lui.
 // Seule la boutique Apps Script (adresses *-script.googleusercontent.com) peut lire ou écrire ces deux clés.
 (function () {
-  var CLES = ['jetonBoutique', 'panierBoutique'];
+  var CLES = ['jetonBoutique', 'panierBoutique', 'commandesBoutique'];
   window.addEventListener('message', function (e) {
     try {
       if (!/-script\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
