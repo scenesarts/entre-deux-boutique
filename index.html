@@ -6,6 +6,10 @@
 <title>Entre Deux – Boutique</title>
 <meta name="theme-color" content="#2f5d50">
 <meta name="robots" content="noindex, nofollow">
+<!-- Protection des visiteurs : la page ne charge que ses propres fichiers et la boutique Google,
+     aucun traceur, aucun script extérieur, et elle n'envoie à personne l'adresse d'où l'on vient. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; frame-src https://script.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -32,13 +36,13 @@
 <!-- La boutique Apps Script s'affiche dans ce cadre. -->
 <iframe id="boutique" title="Boutique Entre Deux"
   src="https://script.google.com/macros/s/AKfycbyywv9fHe34tcPRESpNts39RLPXfosXg7REYmVw50LaKKuiSMJnMlXrJbibn92LUObklw/exec"
-  allow="clipboard-write"></iframe>
+  allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
 
 <!-- Si la boutique ne se charge pas dans le cadre, un bouton l'ouvre directement. -->
 <div id="secours">
   <img src="icone-512.png" alt="Entre Deux">
   <p>La boutique ne s'affiche pas ici.</p>
-  <a href="https://script.google.com/macros/s/AKfycbyywv9fHe34tcPRESpNts39RLPXfosXg7REYmVw50LaKKuiSMJnMlXrJbibn92LUObklw/exec" target="_blank" rel="noopener">Ouvrir la boutique</a>
+  <a href="https://script.google.com/macros/s/AKfycbyywv9fHe34tcPRESpNts39RLPXfosXg7REYmVw50LaKKuiSMJnMlXrJbibn92LUObklw/exec" target="_blank" rel="noopener noreferrer">Ouvrir la boutique</a>
 </div>
 
 <!-- Proposé seulement dans le navigateur, jamais une fois l'application installée. -->
