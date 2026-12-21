@@ -114,5 +114,28 @@
     }, 4000);
   }
 </script>
+<script>
+// Mémoire de l'application pour la boutique : le cadre de la boutique s'ouvre sans cookies ni mémoire
+// (voir « credentialless »), donc c'est cette page qui garde le code d'accès et le panier pour lui.
+// Seule la boutique Apps Script (adresses *-script.googleusercontent.com) peut lire ou écrire ces deux clés.
+(function () {
+  var CLES = ['jetonBoutique', 'panierBoutique'];
+  window.addEventListener('message', function (e) {
+    try {
+      if (!/-script\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
+      var d = e.data || {};
+      if (d.ed !== 1 || !e.source) return;
+      if (d.type === 'lire') {
+        var valeurs = {};
+        CLES.forEach(function (k) { valeurs[k] = localStorage.getItem(k); });
+        e.source.postMessage({ ed: 1, type: 'donnees', valeurs: valeurs }, e.origin);
+      } else if (d.type === 'ecrire' && CLES.indexOf(d.cle) >= 0) {
+        if (d.valeur == null) localStorage.removeItem(d.cle);
+        else if (String(d.valeur).length < 20000) localStorage.setItem(d.cle, String(d.valeur));
+      }
+    } catch (err) { /* mémoire indisponible : la boutique fonctionne quand même, sans souvenir */ }
+  });
+})();
+</script>
 </body>
 </html>

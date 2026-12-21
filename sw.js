@@ -1,5 +1,5 @@
 // Garde en mémoire la page d'accueil et les icônes ; la boutique elle-même est toujours chargée en direct.
-const CACHE = 'entre-deux-v3';
+const CACHE = 'entre-deux-v4';
 const FICHIERS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
