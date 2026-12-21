@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entre Deux – Boutique</title>
+<meta name="theme-color" content="#2f5d50">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Entre Deux">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  html, body { margin: 0; height: 100%; background: #f6f4ef; font-family: system-ui, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #secours { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; }
+  #secours img { width: 160px; }
+  #secours a { padding: 12px 20px; background: #2f5d50; color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+<!-- La boutique Apps Script s'affiche dans ce cadre. -->
+<iframe id="boutique" title="Boutique Entre Deux"
+  src="https://script.google.com/macros/s/AKfycbyywv9fHe34tcPRESpNts39RLPXfosXg7REYmVw50LaKKuiSMJnMlXrJbibn92LUObklw/exec"
+  allow="clipboard-write"></iframe>
+
+<!-- Si la boutique ne se charge pas dans le cadre, un bouton l'ouvre directement. -->
+<div id="secours">
+  <img src="icone-512.png" alt="Entre Deux">
+  <p>La boutique ne s'affiche pas ici.</p>
+  <a href="https://script.google.com/macros/s/AKfycbyywv9fHe34tcPRESpNts39RLPXfosXg7REYmVw50LaKKuiSMJnMlXrJbibn92LUObklw/exec" target="_blank" rel="noopener">Ouvrir la boutique</a>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Sans connexion, montre le bouton de secours au lieu d'une page blanche.
+  if (!navigator.onLine) document.getElementById('secours').style.display = 'flex';
+</script>
+</body>
+</html>
