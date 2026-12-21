@@ -19,6 +19,13 @@
   #secours { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; }
   #secours img { width: 160px; }
   #secours a { padding: 12px 20px; background: #2f5d50; color: #fff; border-radius: 8px; text-decoration: none; font-weight: bold; }
+  /* Bandeau d'installation, au-dessus de la boutique */
+  #installer { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 10; display: none; align-items: center; gap: 10px; padding: 12px; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.25); font-size: .95rem; line-height: 1.3; }
+  #installer img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+  #installer p { margin: 0; flex: 1; }
+  #installer button { min-height: 40px; padding: 0 14px; font: inherit; font-weight: bold; border: 0; border-radius: 8px; cursor: pointer; }
+  #installerOui { background: #2f5d50; color: #fff; }
+  #installerNon { background: transparent; color: #555; font-size: 1.4rem !important; padding: 0 6px !important; }
 </style>
 </head>
 <body>
@@ -34,10 +41,72 @@
   <a href="https://script.google.com/macros/s/AKfycbyywv9fHe34tcPRESpNts39RLPXfosXg7REYmVw50LaKKuiSMJnMlXrJbibn92LUObklw/exec" target="_blank" rel="noopener">Ouvrir la boutique</a>
 </div>
 
+<!-- Proposé seulement dans le navigateur, jamais une fois l'application installée. -->
+<div id="installer" role="dialog" aria-label="Installer l'application">
+  <img src="icone-192.png" alt="">
+  <p id="installerTexte">Installe l'application Entre Deux sur ton téléphone.</p>
+  <button id="installerOui" type="button">Installer</button>
+  <button id="installerNon" type="button" aria-label="Plus tard">×</button>
+</div>
+
 <script>
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   // Sans connexion, montre le bouton de secours au lieu d'une page blanche.
   if (!navigator.onLine) document.getElementById('secours').style.display = 'flex';
+
+  // ---- Bandeau d'installation ----
+  const bandeau = document.getElementById('installer');
+  const texte = document.getElementById('installerTexte');
+  const oui = document.getElementById('installerOui');
+  const dejaInstallee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const iphone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const appliDansAppli = /FBAN|FBAV|Instagram|Messenger|WhatsApp|Line\/|Snapchat|GSA\//i.test(navigator.userAgent);
+  let refuse = false;
+  try { refuse = Date.now() - Number(localStorage.getItem('installRefus') || 0) < 3 * 864e5; } catch (e) {}
+  const montrer = () => { if (!dejaInstallee && !refuse) bandeau.style.display = 'flex'; };
+
+  document.getElementById('installerNon').onclick = () => {
+    bandeau.style.display = 'none';
+    try { localStorage.setItem('installRefus', Date.now()); } catch (e) {}
+  };
+
+  let demande = null;
+  // Android (Chrome, Edge, Samsung) : le navigateur fournit lui-même la fenêtre d'installation.
+  addEventListener('beforeinstallprompt', ev => {
+    ev.preventDefault();
+    demande = ev;
+    texte.textContent = "Installe l'application Entre Deux sur ton téléphone.";
+    oui.hidden = false;
+    montrer();
+  });
+  oui.onclick = async () => {
+    if (!demande) return;
+    demande.prompt();
+    await demande.userChoice.catch(() => {});
+    demande = null;
+    bandeau.style.display = 'none';
+  };
+  addEventListener('appinstalled', () => { bandeau.style.display = 'none'; });
+
+  if (appliDansAppli) {
+    // Lien ouvert depuis Messenger, WhatsApp… : leur navigateur ne sait pas installer.
+    texte.textContent = 'Pour installer l\'application, ouvre ce lien dans ' + (iphone ? 'Safari' : 'Chrome') + ' (menu ⋮ ou ⋯ puis « Ouvrir dans le navigateur »).';
+    oui.hidden = true;
+    montrer();
+  } else if (iphone) {
+    // iPhone : pas de bouton possible, Apple impose de passer par Partager.
+    texte.textContent = 'Pour installer : touche Partager (carré avec une flèche ↑) en bas de Safari, puis « Sur l\'écran d\'accueil ».';
+    oui.hidden = true;
+    montrer();
+  } else {
+    // Android sans fenêtre automatique au bout de 4 s : on explique le menu.
+    setTimeout(() => {
+      if (demande) return;
+      texte.textContent = 'Pour installer : menu ⋮ en haut à droite de Chrome, puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».';
+      oui.hidden = true;
+      montrer();
+    }, 4000);
+  }
 </script>
 </body>
 </html>
