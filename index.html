@@ -33,8 +33,10 @@
 </style>
 </head>
 <body>
-<!-- La boutique Apps Script s'affiche dans ce cadre. -->
-<iframe id="boutique" title="Boutique Entre Deux"
+<!-- La boutique Apps Script s'affiche dans ce cadre.
+     « credentialless » : le cadre s'ouvre sans les comptes Google du téléphone (comme en navigation privée),
+     car Google refuse d'ouvrir l'application quand plusieurs comptes sont connectés. -->
+<iframe id="boutique" title="Boutique Entre Deux" credentialless
   src="https://script.google.com/macros/s/AKfycbyywv9fHe34tcPRESpNts39RLPXfosXg7REYmVw50LaKKuiSMJnMlXrJbibn92LUObklw/exec"
   allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
 
