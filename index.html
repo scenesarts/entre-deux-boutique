@@ -50,7 +50,7 @@
 <!-- Proposé seulement dans le navigateur, jamais une fois l'application installée. -->
 <div id="installer" role="dialog" aria-label="Installer l'application">
   <img src="icone-192.png" alt="">
-  <p id="installerTexte">Installe l'application Entre Deux sur ton téléphone.</p>
+  <p id="installerTexte">Installe l'application Entre Deux : avec Chrome sur Android, avec Safari sur iPhone.</p>
   <button id="installerOui" type="button">Installer</button>
   <button id="installerNon" type="button" aria-label="Plus tard">×</button>
 </div>
@@ -81,7 +81,7 @@
   addEventListener('beforeinstallprompt', ev => {
     ev.preventDefault();
     demande = ev;
-    texte.textContent = "Installe l'application Entre Deux sur ton téléphone.";
+    texte.textContent = "Installe l'application Entre Deux : avec Chrome sur Android, avec Safari sur iPhone.";
     oui.hidden = false;
     montrer();
   });
@@ -101,14 +101,14 @@
     montrer();
   } else if (iphone) {
     // iPhone : pas de bouton possible, Apple impose de passer par Partager.
-    texte.textContent = 'Pour installer : touche Partager (carré avec une flèche ↑) en bas de Safari, puis « Sur l\'écran d\'accueil ».';
+    texte.textContent = 'Pour installer sur iPhone, ouvre cette page dans Safari : touche Partager (carré avec une flèche ↑), puis « Sur l\'écran d\'accueil ».';
     oui.hidden = true;
     montrer();
   } else {
     // Android sans fenêtre automatique au bout de 4 s : on explique le menu.
     setTimeout(() => {
       if (demande) return;
-      texte.textContent = 'Pour installer : menu ⋮ en haut à droite de Chrome, puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».';
+      texte.textContent = 'Pour installer sur Android, ouvre cette page dans Chrome : menu ⋮ en haut à droite, puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».';
       oui.hidden = true;
       montrer();
     }, 4000);
